@@ -1,0 +1,615 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,enumitem}
+\usepackage[utf8]{inputenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sp}{\mathbb S^2}
+\newcommand{\Om}{\Omega}
+\newcommand{\pd}{\partial}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Kh}{\widehat K}
+\DeclareMathOperator{\dv}{div}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+
+\title{The strong Eshelby conjecture for eigenstresses with two equal principal values: inclusions inside the matched ellipsoid and special classes of shapes}
+\author{Siyuan Song\\[2pt]
+\small Providence, RI 02906, USA\\
+\small\href{mailto:songsiyuanxjtu@gmail.com}{\texttt{songsiyuanxjtu@gmail.com}}}
+\date{}
+\begin{document}\maketitle
+
+\begin{abstract}
+A bounded connected inclusion with Lipschitz boundary in an infinite isotropic elastic solid carries a uniform eigenstress with principal values $k_1=k_2\ne k_3$, and the induced strain is uniform in the inclusion. Must the inclusion be an ellipsoid? Let $c=k_1(1-2\nu)/(k_3-k_1)$. The question is open for $-1<c<\frac12$, and for $-1<c\le0$ it is open when the inclusion is tilted, that is, when the $x_3$-axis is not a principal direction of its inertia tensor. We prove five partial results. They hold for tilted inclusions and do not restrict the aspect ratio. (i) For $c<0$ the interior potential, including its constant term, determines a matched ellipsoid. If the inclusion is contained in this ellipsoid, then it is equal to it. The other results concern special classes of shapes. An inclusion with uniform strain is an ellipsoid in each of the following cases: (ii) for every $c$, the inclusion is given by $az^2+zB(y)+D(y)+\ell(y,z)<1$, where $z$ is the coordinate along the $x_3$-axis, $B,\ell$ are linear and $D$ is an arbitrary continuous even function that is homogeneous of degree two; (iii) $c\le0$, and the inclusion consists of the origin and the points with $Q_4+Q_3<Q_2$, where $Q_i$ is a homogeneous polynomial of degree $i$ and $Q_2,Q_4$ are positive away from the origin; (iv) for every $c$, the inclusion is bounded by the sextic surface $\{x\ne0:P_6(x)=|x|^4\}$ with a homogeneous polynomial $P_6$ of degree six that is positive away from the origin; (v) for every $c$, the inclusion is star-shaped with radial function $R$, and $R^{-2}$ is on the unit sphere the sum of a positive quadratic form and of spherical harmonics of two consecutive even degrees $n,n+2$ with $n\ge4$ and orders $|m|\le n-1$ with respect to the $x_3$-axis. The proof of (i) uses a second-order operator that is degenerate on the boundary of the ellipsoid, and Legendre expansions of plane sections. The other proofs use the derivatives of the potentials at one interior point. A general inclusion that sticks out of its matched ellipsoid is not covered, and the conjecture remains open.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+Eshelby \cite{Eshelby} showed that a uniform eigenstrain in an ellipsoidal inclusion induces a uniform strain inside it. The strong Eshelby conjecture is the converse for a single eigenstrain. For isotropic solids in three dimensions it is known when the principal values of the eigenstress are all equal \cite{KM,Liu} or all distinct \cite{ACKLM}. The case of exactly two equal values is open in general and is listed as problem PC-90197 in \cite{PC2021}.
+
+Let $\Om\subset\R^3$ be a nonempty bounded connected Lipschitz domain in an infinite homogeneous isotropic solid with Poisson's ratio $\nu$. The eigenstress is $\operatorname{diag}(k_1,k_1,k_3)$ with $k_1\ne k_3$. Write $e=e_3$ and
+\begin{equation}\label{c}
+c=\frac{k_1(1-2\nu)}{k_3-k_1}.
+\end{equation}
+Let $\chi_\Om$ be the characteristic function of $\Om$, and let $U$, $H$ be the potentials with $\Delta U=\chi_\Om$, $\Delta H=U$ given by the kernels $-\frac1{4\pi|x|}$ and $-\frac{|x|}{8\pi}$. If the induced strain is constant in $\Om$ (\emph{uniform strain}), then
+\begin{itemize}
+\item[(F)] $\pd_eU$ is an affine function in $\Om$, and
+\item[(K)] $\pd_{ee}H-cU$ is a polynomial of degree at most $2$ in $\Om$;
+\end{itemize}
+see \cite[Lemmas 2 and 3]{Song}. Every ellipsoid, in any orientation, satisfies both conditions for every $c$. It is known that $\Om$ is an ellipsoid if $c\le-1$ or $c\ge\frac12$ \cite{Song}, and if $-1<c\le0$ and $e$ is a principal direction of the inertia tensor of $\Om$ \cite{Mort}. We call $\Om$ \emph{tilted} if $e$ is not such a direction.
+
+Theorems~\ref{main}--\ref{quartic} below use only condition (K), and Theorems~\ref{sextic} and \ref{band} use (F) and (K). We write (K) as follows. Let $T=T_c$ be the convolution with the kernel
+\begin{equation}\label{K}
+K(x)=\frac1{8\pi|x|}\Bigl(1-2c-\frac{(e\cdot x)^2}{|x|^2}\Bigr),\qquad\Kh(\xi)=\frac{-c|\xi|^2+(e\cdot\xi)^2}{|\xi|^4}.
+\end{equation}
+Then $T\chi_\Om=cU-\pd_{ee}H$, and (K) says that $T\chi_\Om$ is a polynomial of degree at most $2$ in $\Om$. For $c\le0$ the function $\Kh$ is nonnegative and $T$ is a positive operator.
+
+\subsection{Results}
+\emph{The matched ellipsoid.} Let $c<0$ and let $\Om$ satisfy (K), so that $T\chi_\Om=p$ in $\Om$ with a polynomial $p$ of degree at most $2$. There are a unique ellipsoid $E$ and a unique number $\theta>0$ such that
+\begin{equation}\label{match}
+T(\theta\chi_E)=p\quad\text{in }E
+\end{equation}
+This was proved for uniform strain in \cite[Lemma 5.1]{SongOR}; the proof in Lemma~\ref{matched} below is the same and uses only (K). We call $E$ the \emph{matched ellipsoid} of $\Om$. Here $p$ is the full polynomial with its constant term, and this term fixes the size of $E$. The second derivatives of $p$ determine $E$ only up to translation and homothety. If $\Om$ is an ellipsoid, then $E=\Om$ and $\theta=1$.
+
+\begin{theorem}[inclusions inside the matched ellipsoid]\label{main}
+Let $-1<c<0$, let $\Om$ be a bounded connected Lipschitz domain with uniform strain, and let $E$ be its matched ellipsoid. If $\Om\subset E$, then $\Om=E$.
+\end{theorem}
+
+A more general statement is Theorem~\ref{general}. It uses (K) only, and it does not need connectedness or regularity of the boundary. It also holds for $c\le-1$, where $E$ exists by Lemma~\ref{matched}, and for $c=0$, where the existence of $E$ for uniform strain was proved in \cite{PC15922}. For uniform strain and $c\le-1$ the conclusion is contained in \cite{Song} without the assumption $\Om\subset E$.
+
+For the second result write $x=(y,z)\in\R^2\times\R$ with $e$ along the $z$-axis.
+
+\begin{theorem}[quadratic in the direction $e$]\label{fibre}
+Let $c\in\R$. Let $a>0$, let $B$ be a linear form on $\R^2$ and $\ell$ a linear form on $\R^3$, and let $D$ be a continuous real function on $\R^2$ with $D(ty)=t^2D(y)$ for all $t\in\R$, such that
+\begin{equation}\label{pos}
+D(y)-\frac{B(y)^2}{4a}>0\qquad(y\ne0).
+\end{equation}
+If, after a translation, $\Om$ satisfies (K) and
+\begin{equation}\label{classA}
+\Om=\{(y,z):\ az^2+zB(y)+D(y)+\ell(y,z)<1\},
+\end{equation}
+then $D$ is a quadratic form and $\Om$ is an ellipsoid.
+\end{theorem}
+
+The theorem covers the whole open range $-1<c<\frac12$. A line parallel to $e$ that meets $\Om$ does so in a segment. The midpoints of these segments lie in a plane and the squares of their half-lengths are $(1-D-\ell(y,0))/a$ plus a quadratic polynomial in $y$. Condition \eqref{pos} and $a>0$ are not restrictions: if they fail, the nonempty set \eqref{classA} is unbounded. Indeed, then $az^2+zB(y)+D(y)\le0$ at some point $x\ne0$, hence on the line through $x$ and $0$, and $\ell\le0$ on one half of this line. The function $D$ is an arbitrary continuous function on the unit circle up to \eqref{pos} and symmetry under $y\mapsto-y$, so this is an infinite-dimensional class. Condition (K) makes sense for every bounded open set, and the theorem holds if $D$ is only continuous. Lipschitz domains are obtained for instance from $D=B^2/(4a)+|y|^2f(y/|y|)$ with a positive even Lipschitz function $f$ on the circle. The inclusions \eqref{classA} are tilted if and only if $B\ne0$, see Remark~\ref{tilt}.
+
+\begin{theorem}[a class of quartic surfaces]\label{quartic}
+Let $c\le0$. Let $Q_2,Q_3,Q_4$ be real homogeneous polynomials on $\R^3$ of degrees $2,3,4$, with $Q_2,Q_4>0$ on $\R^3\setminus\{0\}$. If, after a translation, $\Om$ satisfies (K) and
+\begin{equation}\label{classB}
+\Om=\{0\}\cup\{x\ne0:\ Q_4(x)+Q_3(x)<Q_2(x)\},
+\end{equation}
+then $\Om$ is an ellipsoid.
+\end{theorem}
+
+The boundary of \eqref{classB} is the smooth surface $\{x\ne0:Q_4+Q_3=Q_2\}$. The set $\Om$ is star-shaped with respect to the origin, and it need not be convex or symmetric. Ellipsoids belong to the class: if $0$ is an interior point of an ellipsoid, then the ellipsoid is $\{q+\ell<1\}$ with a positive quadratic form $q$ and a linear form $\ell$, and multiplication by $|x|^2$ gives \eqref{classB}.
+
+In the last two results $\Om$ is star-shaped with respect to $0$ with a continuous radial function $R>0$ on the unit sphere $\Sp$, that is, $\Om=\{ru:u\in\Sp,\ 0\le r<R(u)\}$. Such a set is an ellipsoid with centre $0$ if and only if $R^{-2}$ is the restriction to $\Sp$ of a quadratic form. The \emph{order} of a spherical harmonic refers to the axis $e$: a harmonic of order $m$ is $e^{im\phi}$ times a function of $e\cdot u$, where $\phi$ is the angle of rotation about $e$.
+
+\begin{theorem}[sextic surfaces]\label{sextic}
+Let $c\in\R$. Let $\Om$ be star-shaped with respect to $0$, and let $R^{-2}$ be the restriction to $\Sp$ of an even polynomial of degree at most $6$. Equivalently, let $\Om=\{0\}\cup\{x\ne0:P_6(x)<|x|^4\}$ with a homogeneous polynomial $P_6$ of degree $6$ that is positive on $\R^3\setminus\{0\}$. If $\Om$ satisfies (F) and (K), then $\Om$ is an ellipsoid.
+\end{theorem}
+
+\begin{theorem}[two consecutive even degrees]\label{band}
+Let $c\in\R$, and let $n\ge4$ be even. Let $\Om$ be star-shaped with respect to $0$ and
+\begin{equation}\label{classD}
+R^{-2}=Q+h\quad\text{on }\Sp,
+\end{equation}
+where $Q$ is a positive definite quadratic form and $h$ is a real linear combination of spherical harmonics of degrees $n$ and $n+2$ and orders $|m|\le n-1$. If $\Om$ satisfies (F) and (K), then $h=0$ and $\Om$ is an ellipsoid.
+\end{theorem}
+
+Both theorems cover the whole range $-1<c<\frac12$, and no smallness of the deviation from an ellipsoid is assumed. The inclusions are symmetric about $0$, but the axes of the quadratic part of $R^{-2}$ are arbitrary, so they can be tilted. For $n=4$ the class of Theorem~\ref{band} is contained in that of Theorem~\ref{sextic}. For every $n$ the class of Theorem~\ref{band} has finite dimension, and $n$ can be arbitrarily large. Theorem~\ref{sextic} allows all orders, and this makes its proof longer: harmonics whose order is close to their degree are not controlled by the linear equations for $R^{-2}$.
+
+\subsection{Relation to earlier work}\label{sec:prior}
+Several of the works below are public notes or platform submissions that have not been peer reviewed.
+\begin{itemize}
+\item \emph{Containment in an ellipsoid.} Yuan, Huang and Wang \cite[Theorem 3.3]{YHW} consider an inclusion whose interior strain equals that of an ellipsoid containing it, and conclude that it is an ellipsoid for an elastic tensor chosen according to the eigenstress. Their choice is $k_1(\lambda+3\mu)=k_3(\lambda+\mu)$, which is $c=\frac12$ in \eqref{c}. Qian \cite[Theorem 1]{PC2429} removed the containment and treated $c\le-1$ and $c\ge\frac12$, and in \cite{Song} the assumption that the strain equals that of an ellipsoid was removed for these $c$. Homothetic ellipsoids have the same interior strain. So in the formulation of \cite{YHW,PC2429} the ellipsoid can be replaced by a homothetic copy, and a large copy always contains $\Om$. In Theorem~\ref{main} the ellipsoid is determined by the potential including its constant term, no copy can be chosen, and $\Om\subset E$ is an assumption that we cannot remove. We do not know whether the inclusion $\Om\subset E$ holds automatically. The theorem concerns the range $-1<c<0$, which the three works do not cover in this way.
+\item \emph{The range $c\le0$.} For an inclusion whose Hessian of $T\chi_\Om$ equals that of an ellipsoid, Qian \cite[Theorem 2B]{PC2429} proved an energy identity and deduced that $\Om$ is an ellipsoid if $T\chi_\Om\ge p$ in $\R^3$. The matched ellipsoid for $c<0$ and the following criterion are from \cite{SongOR}: if $\overline\Om$ contains the focal set of $E$, then $\Om=E$. Together with Theorem~\ref{main} this means the following for $-1<c<0$. If an inclusion with uniform strain is not an ellipsoid, then $\overline\Om$ misses a point of the focal set of $E$, and $\Om$, being open, contains a point outside $\overline E$. For $c=0$ the existence of the matched ellipsoid was proved by Zhang \cite{PC15922}.
+\item \emph{Nearly filled ellipsoids.} A note in \cite{DY} (\texttt{field\_match\_audit.md}, Section 6) considers $c\le0$ and $\Om\subset E'$ for a reference ellipsoid $E'$, and announces that $\Om$ is an ellipsoid if $|E'\setminus\Om|$ is small compared with a power of the semi-axes. Theorem~\ref{main} has no smallness assumption, but it requires that the ellipsoid is the matched one. For $c<0$, \cite{SongOR} contains a result of the same kind for inclusions that are close in volume to an ellipsoid.
+\item \emph{Shape classes.} Zhang \cite{PC15399} considers inclusions $\{z^2<P(y)\}$ over a bounded component of $\{P>0\}$ with a polynomial $P$ of any degree, and concludes from (F) and (K) that they are ellipsoids. These inclusions are symmetric in $z$ and therefore not tilted. Theorem~\ref{fibre} does not cover polynomials $P$ of higher degree. On the other hand it allows a tilt, needs only (K), and $D$ need not be a polynomial. The inclusions of Theorems~\ref{quartic}--\ref{band} are in general not of his form. Further notes in \cite{DY} (directory \texttt{submission/research/20261230\_hyper}) treat inclusions $\{z^2<2S(y)\}$ of the same symmetric form. In \texttt{QUARTIC\_SPHERE.md} and \texttt{ODD\_SPHERE.md}, $S$ is an even quartic polynomial or satisfies a sign condition on its higher homogeneous parts, and only (F) is used. The first of them uses, as we do, harmonic moments of powers of $R^{-2}$. In \texttt{DILATION\_SUPPORT.md}, $S$ is smooth up to the boundary, and the error of its tangent planes, or of those of a related function, has a sign. For $B=0$ in Theorem~\ref{fibre}, $S$ satisfies this sign condition with equality, but it is smooth at the origin only if $D$ is already a quadratic form.
+\item \emph{Polynomial surfaces.} Lubarda and Markenscoff \cite{LM} state, for a given uniform eigenstrain in an isotropic solid, that the induced strain is not uniform if the inclusion is bounded by a polynomial surface of degree higher than two, by a nonconvex surface, or by segments of two or more different surfaces. The boundaries in Theorems~\ref{quartic}--\ref{band} lie on polynomial surfaces of degrees $4$, $6$ and $n+2$, and the class of Theorem~\ref{fibre} contains nonconvex sets, so the statement in \cite{LM} includes these three theorems for inclusions that are not ellipsoids, and part of Theorem~\ref{fibre}. The argument in \cite{LM} represents the displacement at a boundary point $x$ as an integral over directions of the distance from $x$ to the boundary. It observes that this distance, or the solid angle in which a part of the boundary is seen, is not a linear function of $x$, and infers that the displacement is not linear. We do not see how the second statement follows from the first, since an integral of nonlinear functions can be linear. We therefore do not use \cite{LM} and give proofs for the classes considered here. These proofs use only the conditions (F) and (K), or (K) alone.
+\item \emph{Other partial results.} For $c\le-c_0<0$ sufficiently long and, under a condition on the angle, sufficiently flat inclusions are ellipsoids \cite{SongL,SongF}. For $c\le0$ a candidate proof in \cite{DY} treats all inclusions whose inertia tensor has condition number at most $7+4\sqrt3$. Near ellipsoids, results are due to Zhang and Cui \cite{PC2021,PC2398}. The theorems of the present paper have no restriction on the aspect ratio and do not assume that $\Om$ is close to an ellipsoid.
+\item \emph{Tools.} The representation of the potential by plane integrals in Lemma~\ref{plane} is standard, and it has been used for potentials of ellipsoids with anisotropic kernels, for example in \cite{Riesz}.
+\end{itemize}
+In a limited search of the literature and of the platform cited above we have not found Theorem~\ref{main}, and for Theorems~\ref{fibre}--\ref{band} we have not found earlier proofs.
+
+\subsection{Idea of the proofs}
+\emph{Theorem~\ref{main}.} After a linear change of variables $E$ is the unit ball, and $T$ has the form $T\sigma(x)=\int g(\omega)\rho_\omega(\omega\cdot x)\dd\omega$, where $\rho_\omega(s)$ is the integral of $\sigma$ over the plane $\omega\cdot x=s$ and $g\ge0$. Let $\sigma=\theta\chi_E-\chi_\Om$. Since $\Om\subset E$, we have $T\sigma=0$ in $\Om$. We pair $\sigma$ with $-LT\sigma$, where $L=\dv((I-x\otimes x)\nabla)$. The flux of $L$ vanishes on the unit sphere, and so the pairing is zero. In this pairing each direction $\omega$ contributes the quadratic form of the Legendre operator $-\frac{\mathrm d}{\mathrm ds}(1-s^2)\frac{\mathrm d}{\mathrm ds}$ at $\rho_\omega$ minus the square of the $L^2$ norm of $\rho_\omega$. Expansion of $\rho_\omega$ in Legendre polynomials shows that the pairing is a sum of squares with a single negative term, the one of degree zero. The homogeneity of $T$ gives one linear relation between the terms of degrees zero and two, and with it the sum is nonnegative and vanishes only for $\Om=E$.
+
+\emph{Theorems~\ref{fibre} and \ref{quartic}.} If $\Om$ is star-shaped about $0$ with radial function $R$, the derivatives of $T\chi_\Om$ of order $n\ge3$ at $0$ are integrals of $R^{2-n}$ against derivatives of $K$ over the unit sphere. By (K) they all vanish. In Theorem~\ref{fibre} the integration along $e$ can be carried out, and it removes all but a few terms. If $B$ or the restriction of $\ell$ to $z=0$ is not zero, an induction over the angular frequencies, and otherwise a comparison of polynomials in the order of the $z$-derivative, shows that $D$ has no frequency above two, except possibly one if $c\in\{0,-1,-2,\dots\}$. This last frequency is excluded with the components of $D^2$. In Theorem~\ref{quartic} the derivatives of orders three and four are enough: each leads to $\int gH^2=0$ for a harmonic polynomial $H$.
+
+\emph{Theorems~\ref{sextic} and \ref{band}.} The conditions (F) and (K) together imply that certain spherical harmonic components of $R^{2-l}$ and $R^{4-l}$ vanish (Lemma~\ref{moments}), and these conditions do not contain $c$. For even $l$ they concern integer powers of $q=R^{-2}$. For Theorem~\ref{band} they give $\int_{\Sp}(q-Q)(q^k-Q^k)=0$ with $k=\frac n2-1$, and the integrand is nonnegative. For Theorem~\ref{sextic} the components of $q$ and $q^2$ of degrees $4$, $6$ and $8$ give a small system of algebraic equations for the coefficients of $q$. Together with $q>0$ it implies that the harmonic components of $q$ of degrees $4$ and $6$ vanish.
+
+\subsection{Limits}
+Theorem~\ref{main} does not exclude inclusions that have points outside the matched ellipsoid, and we do not know how to show that there are none. Uniform strain has not been shown to imply that $\Om$ belongs to one of the classes of Theorems~\ref{fibre}--\ref{band}. In particular, we do not have a version of Theorem~\ref{sextic} for polynomials of higher degree. For $c>0$ the operator $T$ is not positive, and only Theorems~\ref{fibre}, \ref{sextic} and \ref{band} apply. The conjecture remains open for $-1<c<\frac12$.
+
+\section{Preliminaries}\label{sec:prelim}
+
+We use $\widehat f(\xi)=\int e^{-ix\cdot\xi}f(x)\dd x$. In this section and in Sections~\ref{sec:inside} and \ref{sec:quartic}, $K$ is not only the kernel \eqref{K}. Let $a\in C^\infty(\Sp)$ be real and even, and let $T$ be the convolution with the kernel $K$ whose Fourier transform is $a(\xi/|\xi|)/|\xi|^2$. Put
+\[
+g=\frac a{8\pi^2}.
+\]
+The kernel $K$ is real, even, homogeneous of degree $-1$ and smooth in $\R^3\setminus\{0\}$. To see the smoothness, write $\Kh=\phi\Kh+(1-\phi)\Kh$ with $\phi\in C_c^\infty(\R^3)$ and $\phi=1$ near $0$. The inverse transform of $\phi\Kh$ is smooth. For every $N$ the function $\Delta^N((1-\phi)\Kh)$ is $O(|\xi|^{-2-2N})$ at infinity, so $|x|^{2N}$ times the inverse transform of $(1-\phi)\Kh$ has continuous derivatives of all orders less than $2N-1$. So the inverse transform of $\Kh$ is smooth away from $0$. It is real, even and homogeneous of degree $-1$, because $\Kh$ is real, even and homogeneous of degree $-2$. It has no part supported at $0$, since distributions supported at $0$ have no components of homogeneity greater than $-3$. Hence it is the locally integrable function $K$. For \eqref{K} we have $a(\omega)=-c+(e\cdot\omega)^2$. The class of these operators is invariant under linear changes of variables: if $M$ is an invertible matrix and $K_M(y)=|\det M|^{-1}K(M^{-1}y)$, then $\widehat{K_M}(\eta)=\Kh(M^{\mathsf T}\eta)$ is again of the above form, and it is positive almost everywhere if $\Kh$ is. Moreover $(K*f)(M^{-1}y)=(K_M*(f\circ M^{-1}))(y)$.
+
+For a bounded function $f$ with compact support let $\rho_\omega(s)=\int_{\omega\cdot x=s}f$, $\omega\in\Sp$.
+
+\begin{lemma}\label{plane}
+Let $f$ be bounded with compact support. Then $Tf\in C^1(\R^3)$, and $D^2Tf\in L^2(\R^3)$ with $\|D^2Tf\|_2\le\max|a|\,\|f\|_2$. For almost every $\omega$ the function $\rho_\omega$ has a continuous representative, which belongs to $H^1(\R)$, and with this representative
+\begin{equation}\label{rho}
+\int_{\Sp}\int_\R|\rho_\omega'|^2\dd s\dd\omega=\frac1\pi\int_{\R^3}|\widehat f|^2\dd\xi,\qquad
+Tf(x)=\int_{\Sp}g(\omega)\,\rho_\omega(\omega\cdot x)\dd\omega\quad(x\in\R^3).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first claim follows from $|\nabla K(x)|\le C|x|^{-2}$, which is locally integrable, and the second from Plancherel's theorem, since the multiplier of $\pd_i\pd_jT$ is $-a(\xi/|\xi|)\xi_i\xi_j/|\xi|^2$. By Fubini's theorem $\widehat{\rho_\omega}(t)=\widehat f(t\omega)$. In polar coordinates
+\[
+\int_{\Sp}\int_\R t^2|\widehat f(t\omega)|^2\dd t\dd\omega=2\int_{\R^3}|\widehat f|^2\dd\xi<\infty,
+\]
+and $\widehat f$ is bounded. Plancherel's theorem on $\R$ gives $\rho_\omega\in H^1(\R)$ for almost every $\omega$ and the first formula. The function $\widehat f/|\xi|^2$ is integrable, so that Fourier inversion gives for every $x$
+\[
+Tf(x)=\frac1{(2\pi)^3}\int_{\Sp}a(\omega)\int_0^\infty\widehat f(t\omega)e^{it\omega\cdot x}\dd t\dd\omega
+=\frac1{2(2\pi)^3}\int_{\Sp}a(\omega)\int_\R\widehat f(t\omega)e^{it\omega\cdot x}\dd t\dd\omega ,
+\]
+because $a$ is even. The inner integral over $\R$ is $2\pi\rho_\omega(\omega\cdot x)$.
+\end{proof}
+
+For the unit ball $B$ we have $\rho_\omega(s)=\pi(1-s^2)_+$, and therefore
+\begin{equation}\label{ball}
+T\chi_B(x)=\pi\int_{\Sp}g(\omega)\bigl(1-(\omega\cdot x)^2\bigr)\dd\omega\qquad(x\in B).
+\end{equation}
+By linear changes of variables and translations, $T\chi_E$ is a polynomial of degree at most $2$ in $E$ for every ellipsoid $E$.
+
+\begin{lemma}\label{positive}
+Let $a>0$ almost everywhere, and let $\Om$ be a nonempty bounded open set such that $T\chi_\Om$ is equal in $\Om$ to a polynomial $p$ of degree at most $2$. Then the quadratic part of $p$ is negative definite. Let $0$ be the point where $\nabla p=0$ and write $p=C-V$ with a positive definite quadratic form $V$. Then
+\begin{equation}\label{virial}
+\int_\Om V=\tfrac15C|\Om| .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $b\in\R^3\setminus\{0\}$. The function $u=\pd_b\pd_bT\chi_\Om$ is in $L^2$ and is equal to the constant $\pd_b\pd_bp$ in $\Om$. By Plancherel's theorem
+\[
+|\Om|\,\pd_b\pd_bp=\int\chi_\Om u=-(2\pi)^{-3}\int\frac{a(\xi/|\xi|)(b\cdot\xi)^2}{|\xi|^2}|\widehat{\chi_\Om}|^2\dd\xi<0,
+\]
+because $\widehat{\chi_\Om}$ is real analytic and not identically zero. For the second claim, $(x-y)\cdot\nabla K(x-y)=-K(x-y)$, and exchanging $x$ and $y$ gives
+\[
+-2\int_\Om V=\int_\Om x\cdot\nabla T\chi_\Om\dd x=\frac12\int_\Om\int_\Om(x-y)\cdot\nabla K(x-y)\dd y\dd x=-\frac12\int_\Om T\chi_\Om=-\frac12\int_\Om(C-V),
+\]
+which is \eqref{virial}.
+\end{proof}
+
+\begin{lemma}[matched ellipsoid]\label{matched}
+Let $a>0$ on $\Sp$, and let $\Om$ and $p=C-V$ be as in Lemma~\ref{positive}. Then there are a unique ellipsoid $E$ and a unique $\theta>0$ with $T(\theta\chi_E)=p$ in $E$.
+\end{lemma}
+\begin{proof}
+By \eqref{virial}, $C>0$. Let $V(x)=x\cdot Ax$. For a positive definite matrix $M$ and $x_0\in\R^3$ let $E=\{(x-x_0)\cdot M^{-1}(x-x_0)<1\}$ and $h_M(\omega)=(\omega\cdot M\omega)^{1/2}$. The area of $E\cap\{\omega\cdot(x-x_0)=s\}$ is $\pi\sqrt{\det M}\,h_M^{-3}(h_M^2-s^2)_+$, so by Lemma~\ref{plane}
+\[
+T\chi_E(x)=\pi\sqrt{\det M}\int_{\Sp}g\,\Bigl(\frac1{h_M}-\frac{(\omega\cdot(x-x_0))^2}{h_M^3}\Bigr)\dd\omega\qquad(x\in E).
+\]
+The quadratic part is negative definite. Comparing critical points, quadratic parts and maximal values, we see that $T(\theta\chi_E)=p$ in $E$ if and only if $x_0=0$ and
+\begin{equation}\label{MC}
+\theta\pi\sqrt{\det M}\int_{\Sp}g\,\frac{\omega\otimes\omega}{h_M^3}\dd\omega=A,\qquad\theta\pi\sqrt{\det M}\int_{\Sp}\frac g{h_M}\dd\omega=C .
+\end{equation}
+Consider $J(M)=2\int_{\Sp}g\,h_M^{-1}\dd\omega+\operatorname{tr}(AM)$ on the positive definite matrices. It is strictly convex, since for symmetric $X\ne0$
+\[
+D^2J(M)[X,X]=\frac32\int_{\Sp}g\,\frac{(\omega\cdot X\omega)^2}{h_M^5}\dd\omega>0 .
+\] Extend $J$ by the same formula, with values in $(0,\infty]$, to the positive semidefinite matrices. By Fatou's lemma the extension is lower semicontinuous, and $J(M)\ge\operatorname{tr}(AM)\to\infty$ for $|M|\to\infty$. So $J$ has a minimiser $M_0$. Since $h_{M_0+\eps I}\ge h_{M_0}$, we have
+\begin{equation}\label{Jeps}
+J(M_0+\eps I)\le J(M_0)+\eps\operatorname{tr}A\qquad(\eps>0).
+\end{equation} If $M_0$ were singular, then $J(M_0)<\infty$ and
+\[
+\frac{\mathrm d}{\mathrm d\eps}J(M_0+\eps I)=-\int_{\Sp}\frac{g}{(\omega\cdot M_0\omega+\eps)^{3/2}}\dd\omega+\operatorname{tr}A\longrightarrow-\infty\qquad(\eps\to0^+),
+\]
+by monotone convergence, because $g\ge\min g>0$ and $\omega\cdot M_0\omega\le C'|\omega-v|^2$ for a unit vector $v$ with $M_0v=0$, and $|\omega-v|^{-3}$ is not integrable on $\Sp$. So $J(M_0+\eps I)$ would be strictly decreasing for small $\eps>0$. By \eqref{Jeps} its limit for $\eps\to0^+$ is at most $J(M_0)$, so its values would be less than $J(M_0)$, a contradiction. Hence $M_0$ is positive definite. The derivative of $J$ is $DJ(M)[X]=-\int g\,(\omega\cdot X\omega)h_M^{-3}\dd\omega+\operatorname{tr}(AX)$, and a strictly convex function has at most one critical point. So $M_0$ is the only positive definite matrix with $\int g\,\omega\otimes\omega\,h_{M_0}^{-3}\dd\omega=A$.
+
+Let $(M,\theta)$ satisfy the first equation of \eqref{MC}, and choose $\lambda>0$ with $\lambda^{-3/2}=\theta\pi\sqrt{\det M}$. Since $h_{\lambda M}^{-3}=\lambda^{-3/2}h_M^{-3}$, the uniqueness of $M_0$ gives $\lambda M=M_0$, and then $\theta\pi\sqrt{\det M_0}=1$. Conversely, with this $\theta$ every multiple $M=\beta M_0$, $\beta>0$, satisfies the first equation. For $M=\beta M_0$ the left side of the second equation is $\beta\int g\,h_{M_0}^{-1}\dd\omega$, and there is exactly one $\beta$ for which it is equal to $C$.
+\end{proof}
+
+\begin{lemma}\label{rays}
+Let $\Om=\{ru:u\in\Sp,\ 0\le r<R(u)\}$ with a continuous function $R>0$ on $\Sp$, and let $T\chi_\Om$ be equal in a neighbourhood of $0$ to a polynomial of degree at most $2$. Let $P$ be a homogeneous polynomial of degree $n\ge3$. Then
+\begin{equation}\label{ray}
+\int_{\Sp}(P(\pd)K)(u)\,R(u)^{2-n}\dd u=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $\eps>0$ with $\overline{B_\eps}\subset\Om$, where $B_\eps$ is the ball with centre $0$ and radius $\eps$. In a neighbourhood of $0$ the function $T\chi_{\Om\setminus B_\eps}$ is a polynomial of degree at most $2$, and it can be differentiated under the integral. The function $P(\pd)K$ is homogeneous of degree $-1-n$, and hence
+\[
+0=\int_{\Om\setminus B_\eps}(P(\pd)K)(-y)\dd y=\frac1{n-2}\int_{\Sp}(P(\pd)K)(-u)\bigl(\eps^{2-n}-R(u)^{2-n}\bigr)\dd u .
+\]
+The same holds if $\Om$ is replaced by the ball $B_{2\eps}$, and this gives $\int_{\Sp}(P(\pd)K)(-u)\dd u=0$. Finally, $(P(\pd)K)(-u)=(-1)^n(P(\pd)K)(u)$.
+\end{proof}
+
+\section{Inclusions inside the matched ellipsoid}\label{sec:inside}
+
+\begin{theorem}\label{general}
+Let $a\in C^\infty(\Sp)$ be even, nonnegative, and positive almost everywhere, and let $T$ be as in Section~\ref{sec:prelim}. Let $\Om$ be a nonempty bounded open set, $E$ an open ellipsoid, $\theta>0$, and $p$ a polynomial of degree at most $2$ with
+\[
+T\chi_\Om=p\ \text{ in }\Om,\qquad T(\theta\chi_E)=p\ \text{ in }E .
+\]
+If $\Om\subset E$, then $|E\setminus\Om|=0$. If moreover $\Om$ is the interior of its closure, then $\Om=E$.
+\end{theorem}
+
+Theorem~\ref{main} follows, since for $c<0$ the function $a=-c+(e\cdot\omega)^2$ is positive, a domain with uniform strain satisfies (K), and a Lipschitz domain is the interior of its closure.
+
+\begin{proof}
+\emph{Step 1: normalisation.} By Lemma~\ref{positive} we may choose the origin so that $p=C-V$ with a positive definite quadratic form $V$. By \eqref{ball} and a linear change of variables, the critical point of $p$ is the centre of $E$, so $E$ is centred at $0$. All assumptions and conclusions are invariant under linear changes of variables; the identity \eqref{virial} holds for every admissible operator $T$. So we may assume that $E=B$ is the unit ball. Let
+\[
+G=\int_{\Sp}g\dd\omega>0,\qquad\langle f\rangle=\frac1G\int_{\Sp}g f\dd\omega .
+\]
+By \eqref{ball},
+\begin{equation}\label{CV}
+C=\theta\pi G,\qquad V(x)=\theta\pi\int_{\Sp}g(\omega)(\omega\cdot x)^2\dd\omega .
+\end{equation}
+
+\emph{Step 2: a linear relation.} Let $\sigma=\theta\chi_B-\chi_\Om$, and let $\rho_\omega$ be its plane integrals. The function $\sigma$ vanishes outside $B$. Identity \eqref{virial} holds for $\Om$. It also holds for $B$ with the same $C$ and $V$: apply Lemma~\ref{positive} to $B$ and the polynomial $p/\theta$. Hence $\int\sigma(V-C/5)=0$, and by \eqref{CV} and Fubini's theorem
+\begin{equation}\label{lin}
+\Bigl\langle\int_{-1}^1\rho_\omega(s)\bigl(s^2-\tfrac15\bigr)\dd s\Bigr\rangle=0 .
+\end{equation}
+
+\emph{Step 3: a second-order operator.} For $u\in W^{2,2}_{loc}(\R^3)$ put
+\[
+Lu=\dv\bigl((I-x\otimes x)\nabla u\bigr)=\Delta u-\sum_{i,j}x_ix_j\pd_i\pd_ju-4x\cdot\nabla u .
+\]
+If $u(x)=f(\omega\cdot x)$ with $|\omega|=1$, then $Lu(x)=(1-s^2)f''(s)-4sf'(s)$ at $s=\omega\cdot x$. We claim that
+\begin{equation}\label{P}
+-\int\sigma\,LT\sigma\dd x=\int_{\Sp}g(\omega)\int_\R\bigl[(1-s^2)|\rho_\omega'|^2-|\rho_\omega|^2\bigr]\dd s\dd\omega .
+\end{equation}
+Let first $\sigma$ be any function in $C_c^\infty(\R^3)$. Then \eqref{rho} can be differentiated under the integral, and by Fubini's theorem the left side is
+\[
+-\int_{\Sp}g\int_\R\rho_\omega\bigl[(1-s^2)\rho_\omega''-4s\rho_\omega'\bigr]\dd s\dd\omega
+=\int_{\Sp}g\int_\R\bigl[(1-s^2)|\rho_\omega'|^2+2s\rho_\omega\rho_\omega'\bigr]\dd s\dd\omega ,
+\]
+and $\int2s\rho\rho'\dd s=-\int\rho^2\dd s$. For $\sigma=\theta\chi_B-\chi_\Om$ take mollifications $\sigma_k\to\sigma$ in $L^2$, with supports in a fixed ball $B'$. By Lemma~\ref{plane} and Young's inequality, $T\sigma_k\to T\sigma$ in $W^{2,2}(B')$, which gives convergence of the left sides. By \eqref{rho} the derivatives $\rho_\omega'$ converge in $L^2(\Sp\times\R)$. Since all $\rho_\omega$ are supported in a fixed interval, $\rho_\omega$ converges in $L^2(\Sp\times\R)$ as well, and the right sides converge. This proves \eqref{P}.
+
+\emph{Step 4: the left side of \eqref{P} is zero.} Put $u=T\sigma$. In $\Om\subset B$ we have $u=p-p=0$, and so $Lu=0$ almost everywhere in the open set $\Om$. Hence
+\[
+\int\sigma Lu=\theta\int_BLu-\int_\Om Lu=\theta\int_{\pd B}x\cdot(I-x\otimes x)\nabla u\dd S=0,
+\]
+because $(I-x\otimes x)x=0$ for $|x|=1$. The divergence theorem applies since $(I-x\otimes x)\nabla u\in W^{1,2}(B)$.
+
+\emph{Step 5: the right side of \eqref{P} is nonnegative.} Let $P_l$ be the Legendre polynomials and $p_l(\omega)=\int_{-1}^1\rho_\omega P_l\dd s$. For almost every $\omega$ we have $\rho_\omega\in H^1(\R)$ with $\rho_\omega=0$ outside $(-1,1)$, and $\int\rho_\omega^2=\sum_l\frac{2l+1}2p_l^2$. The functions $\sqrt{1-s^2}\,P_l'$, $l\ge1$, are orthogonal in $L^2(-1,1)$ with squared norms $\frac{2l(l+1)}{2l+1}$. The equation $((1-s^2)P_l')'=-l(l+1)P_l$ gives $\int(1-s^2)\rho_\omega'P_l'\dd s=l(l+1)p_l$, and by Bessel's inequality
+\[
+\int_{-1}^1(1-s^2)|\rho_\omega'|^2\dd s\ \ge\ \sum_{l\ge1}\frac{2l+1}2\,l(l+1)\,p_l^2 .
+\]
+Consequently
+\begin{equation}\label{leg}
+\int_\R\bigl[(1-s^2)|\rho_\omega'|^2-|\rho_\omega|^2\bigr]\dd s\ \ge\ -\tfrac12p_0^2+\tfrac32p_1^2+\tfrac{25}2p_2^2+\sum_{l\ge3}\tfrac{2l+1}2\bigl(l(l+1)-1\bigr)p_l^2 .
+\end{equation}
+Here $p_0(\omega)=\int\sigma=:m$ does not depend on $\omega$. Since $s^2-\frac15=\frac23P_2+\frac2{15}P_0$, relation \eqref{lin} says that $\langle p_2\rangle=-m/5$. By Steps 3 and 4, \eqref{leg} and the Cauchy--Schwarz inequality
+\[
+0\ \ge\ -\tfrac12m^2+\tfrac{25}2\langle p_2^2\rangle\ \ge\ -\tfrac12m^2+\tfrac{25}2\langle p_2\rangle^2=0 .
+\]
+
+\emph{Step 6: equality.} All inequalities are equalities. Since $g>0$ almost everywhere, for almost every $\omega$ we have $p_2(\omega)=-m/5$ and $p_l(\omega)=0$ for $l=1$ and $l\ge3$. So
+\[
+\rho_\omega(s)=\frac m2P_0(s)-\frac52\cdot\frac m5P_2(s)=\frac{3m}4(1-s^2)\qquad(|s|<1).
+\]
+These are the plane integrals of $\frac{3m}{4\pi}\chi_B$. As $\widehat{\rho_\omega}(t)=\widehat\sigma(t\omega)$, it follows that $\sigma=\frac{3m}{4\pi}\chi_B$ almost everywhere. Therefore $\chi_\Om=\theta-\sigma$ is constant almost everywhere in $B$. Since $\Om$ is open and not empty, the constant is $1$, and $|B\setminus\Om|=0$. Then $\Om$ is dense in $B$. If $\Om$ is the interior of its closure, we obtain $B\subset\Om$.
+\end{proof}
+
+\begin{remark}
+The two terms $-\frac12p_0^2$ and $\frac{25}2p_2^2$ cancel exactly, so the proof has no margin. If $\Om$ is not contained in $E$, the argument fails. In Step 2 the integral in \eqref{lin} has to be taken over $\R$, because the support of $\rho_\omega$ is not contained in $[-1,1]$ for some $\omega$. In Step 4 we do not know that $T\sigma=0$ in $\Om\setminus E$, since $T(\theta\chi_E)=p$ holds only in $E$. In Step 5 the weight $1-s^2$ is negative outside $[-1,1]$.
+\end{remark}
+
+\section{Inclusions that are quadratic in the direction \texorpdfstring{$e$}{e}}\label{sec:fibre}
+
+In this section $K$ is the kernel \eqref{K} with $c\in\R$.
+
+\begin{remark}\label{tilt}
+Let $\Om$ be given by \eqref{classA}. The midpoint of the segment of $\Om$ over $y$ is $z_*(y)=-(B(y)+\ell(0,1))/(2a)$. Hence the covariances of $z$ and $y_i$ over $\Om$ are those of $z_*(y)$ and $y_i$. They form the vector $-\frac1{2a}Mb$, where $B(y)=b\cdot y$ and $M$ is the covariance matrix of $y$, which is positive definite. So $e$ is a principal direction of the inertia tensor if and only if $B=0$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{fibre}]
+\emph{Step 1: reduction to one-dimensional integrals.} If $\ell(0,1)\ne0$, the translation $z'=z+\ell(0,1)/(2a)$ and division of the inequality by a positive constant remove the term of $\ell$ that is linear in $z$. The number $a$ and the functions $B,D$ are divided by the same positive constant, so \eqref{pos} still holds and the conclusion for the new $D$ gives the conclusion for the old one. The part of $\ell$ that depends on $y$ is changed to another linear form. So we may assume that $\ell(y,z)=L(y)$ with a linear form $L$ on $\R^2$. Put
+\[
+q(y,z)=az^2+zB(y)+D(y)\ \ge\ D(y)-\tfrac{B(y)^2}{4a}.
+\]
+By \eqref{pos}, $q>0$ on $\R^3\setminus\{0\}$; for $y=0$ this holds since $a>0$. The function $q$ is continuous, even and homogeneous of degree $2$. For $x\neq0$ the quadratic equation
+\begin{equation}\label{quad}
+s^2-L(y)s-q(x)=0
+\end{equation}
+has exactly one positive root $s=\varpi(x)$. Because of $q(-x)=q(x)$ and $L(-y)=-L(y)$, the other root is $-\varpi(-x)$. The function $\varpi$ is continuous and homogeneous of degree $1$, and for $r>0$ and $u\in\Sp$ the point $ru$ is in $\Om$ if and only if $r\varpi(u)<1$. So Lemma~\ref{rays} applies with $R=1/\varpi$.
+
+Let $m\ge4$ and $j\ge0$ be integers, $n=m+j$, $N=n-2$ and $P(\pd)=(\pd_1+i\pd_2)^m\pd_z^j$. The function $(P(\pd)K)\varpi^N$ is homogeneous of degree $-3$. We write $u=(v,t)/\sqrt{1+t^2}$ with $v=(\cos\phi,\sin\phi)$ and $t\in\R$. Then $\dd u=(1+t^2)^{-3/2}\dd t\dd\phi$, and \eqref{ray} becomes
+\begin{equation}\label{pl}
+\int_0^{2\pi}\int_\R(P(\pd)K)(v,t)\,\varpi(v,t)^N\dd t\dd\phi=0 .
+\end{equation}
+Since $P(\pd)K$ has parity $(-1)^n=(-1)^N$, the substitution $x\mapsto-x$ shows that \eqref{pl} also holds with $\varpi(x)^N$ replaced by $(-\varpi(-x))^N$. We add the two identities and divide by $N$. The sum of the $N$th powers of the roots of \eqref{quad} is given by
+\begin{equation}\label{SN}
+\begin{split}
+S_N:=\frac1N\bigl[\varpi(x)^N+(-\varpi(-x))^N\bigr]&=[w^N]\bigl\{-\log(1-L(y)w-q(x)w^2)\bigr\}\\
+&=\sum_{r+2k=N}\frac{(r+k-1)!}{r!\,k!}L(y)^rq(x)^k ,
+\end{split}
+\end{equation}
+where $[w^N]$ denotes the coefficient of $w^N$.
+
+Next we compute the kernel. For a function $h(|y|^2,z)$ we have $(\pd_1+i\pd_2)^mh=2^m(y_1+iy_2)^m\pd_\tau^mh(\tau,z)$ at $\tau=|y|^2$, because $(\pd_1+i\pd_2)(y_1+iy_2)=0$. By \eqref{K}, $4\pi K=-c|x|^{-1}+\frac12\pd_z(z|x|^{-1})$. Hence $(P(\pd)K)(v,t)=e^{im\phi}k_m^{(j)}(t)$ with
+\[
+k_m(t)=c_m\bigl[-cf_m(t)+\tfrac12(tf_m(t))'\bigr],\quad f_m(t)=(1+t^2)^{-m-\frac12},\quad c_m=\frac{(-1)^m(2m-1)!!}{4\pi}.
+\]
+For integers $0\le q'<m$ integration by parts gives
+\begin{equation}\label{Iq}
+I_{q'}:=\int_\R t^{2q'}k_m(t)\dd t=-c_m(c+q')\int_\R t^{2q'}f_m(t)\dd t .
+\end{equation}
+So $I_{q'}=0$ if and only if $c=-q'$. The sum of the two identities above, divided by $N$, and \eqref{SN} give
+\begin{equation}\label{main8}
+\int_0^{2\pi}e^{im\phi}\int_\R k_m^{(j)}(t)\,S_N(v,t)\dd t\dd\phi=0\qquad(m\ge4,\ j\ge0,\ N=m+j-2).
+\end{equation}
+By \eqref{SN}, $S_N(v,t)$ is a polynomial in $t$ of degree at most $N$. Since $k_m^{(i)}(t)=O(|t|^{-2m-1-i})$, the integral of $k_m^{(j)}t^d$ converges for every $d\le N$, and we can integrate by parts $j$ times without boundary terms. Put $\delta=0$ if $c\ne0$, and $\delta=2$ if $c=0$. Then $I_{\delta/2}\ne0$. Since $k_m$ is even, and $I_0=0$ for $c=0$, we obtain for $m\ge4+\delta$
+\begin{equation}\label{kill}
+\int_\R k_m^{(j)}(t)\,t^d\dd t=0\quad(d<j+\delta),\qquad\int_\R k_m^{(j)}(t)\,t^{j+\delta}\dd t=(-1)^j\frac{(j+\delta)!}{\delta!}\,I_{\delta/2}\ne0 .
+\end{equation}
+
+\emph{Step 2: the case $(L,B)\ne(0,0)$.} For a function $F$ on the unit circle let $[F]_h=\frac1{2\pi}\int_0^{2\pi}e^{ih\phi}F\dd\phi$, and put $\lambda=[L]_{-1}$, $\beta=[B]_{-1}$. Since $L$ and $B$ are real and not both zero, $(\lambda,\beta)\ne(0,0)$. We prove by induction on $m\ge4+\delta$ that
+\begin{equation}\label{ind}
+X^{(m)}_l:=[D^l]_{2m-2-2l-\delta}=0\qquad\text{for }1\le l\le\lfloor(m-2-\delta)/2\rfloor .
+\end{equation}
+Let $m\ge4+\delta$ and suppose that \eqref{ind} holds for all smaller values $m'\ge4+\delta$. By \eqref{SN} the polynomial $S_N(v,t)$ is a sum of terms
+\begin{equation}\label{mono}
+\frac{(l+b+r+s-1)!}{l!\,b!\,r!\,s!}\,D^lB^bL^ra^s\,t^d,\qquad d=b+2s,\quad2l+2b+r+2s=m+j-2 ,
+\end{equation}
+with integers $l,b,r,s\ge0$. By \eqref{kill} only terms with $d\ge j+\delta$ contribute to \eqref{main8}. From \eqref{mono},
+\begin{equation}\label{br}
+b+r=m-2-2l-(d-j)\ge0 .
+\end{equation}
+The function $B^bL^r$ on the circle has only frequencies between $-(b+r)$ and $b+r$. So $[D^lB^bL^r]_m$ is a combination of numbers $[D^l]_h$ with
+\[
+2l+2+(d-j)=m-b-r\ \le\ h\ \le\ m+b+r=2m-2-2l-(d-j).
+\]
+For $l=0$ these numbers vanish because $h>0$. Let $l\ge1$. For odd $h$ we have $[D^l]_h=0$, since $D$ is even. If $h$ is even and $h<2m-2-2l-\delta$, put $m'=(h+\delta)/2+1+l$. Then $m'<m$ and $h=2m'-2-2l-\delta$, and $h\ge2l+2+\delta$ gives $m'\ge2l+2+\delta$. Hence $m'\ge4+\delta$ and $l\le(m'-2-\delta)/2$, and $[D^l]_h=X^{(m')}_l=0$ by the induction hypothesis. There remains only $h=2m-2-2l-\delta$. It occurs only for $d=j+\delta$, and then with the factor $[B^bL^r]_{-(b+r)}=\beta^b\lambda^r$. By \eqref{br} we have $l\le(m-2-\delta)/2$. Dividing by the nonzero numbers in \eqref{kill} we see that \eqref{main8} is equivalent to
+\[
+\sum_{l=1}^{\lfloor(m-2-\delta)/2\rfloor}X^{(m)}_l\sum_{\substack{b+2s=j+\delta\\b+r=m-2-2l-\delta}}\frac{(l+b+r+s-1)!}{l!\,b!\,r!\,s!}\,\lambda^r\beta^ba^s=0\qquad(j\ge0).
+\]
+Put $\mu=m-2-2l-\delta$. For an integer $i\ge0$ let $\Sigma_{l,i}$ be the inner sum with the conditions $b+2s=i$ and $b+r=\mu$. For small $|Z|$,
+\[
+\sum_{i\ge0}\Sigma_{l,i}Z^i=\frac{(\lambda+\beta Z)^\mu}{l!\,\mu!}\sum_{s\ge0}\frac{(l+\mu+s-1)!}{s!}(aZ^2)^s=\gamma_l\,\frac{(\lambda+\beta Z)^{\mu}}{(1-aZ^2)^{l+\mu}},\qquad\gamma_l=\frac{(l+\mu-1)!}{l!\,\mu!}>0 .
+\]
+Let $G(Z)=\sum_l\gamma_lX^{(m)}_l(\lambda+\beta Z)^\mu(1-aZ^2)^{-l-\mu}$. The coefficient of $Z^i$ in $G$ vanishes for every $i\ge\delta$. So the rational function $G$ is a polynomial of degree less than $\delta$, or zero. Since $l\ge1$, $G(Z)\to0$ for $|Z|\to\infty$, and therefore $G=0$. Since $l+\mu=m-2-\delta-l$,
+\[
+G(Z)=\Bigl(\frac{\lambda+\beta Z}{1-aZ^2}\Bigr)^{m-2-\delta}\sum_l\gamma_lX^{(m)}_l\,\mathcal R(Z)^l,\qquad\mathcal R(Z)=\frac{1-aZ^2}{(\lambda+\beta Z)^2}.
+\]
+Since $\lambda+\beta Z$ is not identically zero, we can divide by the first factor, and the sum vanishes identically in $Z$. The rational function $\mathcal R$ is not constant, because $1-aZ^2$ has two simple zeros and $(\lambda+\beta Z)^2$ is either constant or has a double zero. So $\mathcal R$ takes infinitely many values, and all coefficients $\gamma_lX_l^{(m)}$ vanish. This proves \eqref{ind} for $m$. For $m=4+\delta$ only $l=1$ and $h=4+\delta$ occur, and no induction hypothesis is used.
+
+For $l=1$, \eqref{ind} gives $[D]_{2m-4-\delta}=0$ for all $m\ge4+\delta$. If $c\ne0$, then $[D]_h=0$ for all even $h\ge4$. If $c=0$, then $[D]_h=0$ for all even $h\ge6$. In this case \eqref{ind} with $m=8$ and $l=2$ gives $[D^2]_8=0$. Since $D$ has no frequencies above $4$, $[D^2]_8=[D]_4^2$, and so $[D]_4=0$.
+
+\emph{Step 3: the case $L=B=0$.} Let $m\ge4$ be even, $\bar m=m/2-1$ and $j=2J$ with an integer $J\ge0$. Then $N=2(\bar m+J)$ and, by \eqref{SN},
+\[
+S_N(v,t)=\frac1{\bar m+J}\bigl(D(v)+at^2\bigr)^{\bar m+J}=\sum_{l=0}^{\bar m+J}\frac{(\bar m+J-1)!}{l!\,(\bar m+J-l)!}\,D^l\,(at^2)^{\bar m+J-l}.
+\]
+Terms with $l>\bar m$ have degree less than $j$ in $t$ and do not contribute. The term with $l=0$ does not contribute since $[1]_m=0$. For $1\le l\le\bar m$ put $q'=\bar m-l$. Integration by parts gives $\int k_m^{(2J)}t^{2J+2q'}\dd t=\frac{(2J+2q')!}{(2q')!}I_{q'}$. We divide \eqref{main8} by $2\pi(\bar m+J-1)!\,a^J(2J)!/J!$ and use
+\[
+\frac{(2J+2q')!\,J!}{(J+q')!\,(2J)!}=2^{q'}\prod_{i=1}^{q'}(2J+2i-1).
+\]
+The result is
+\[
+\sum_{q'=0}^{\bar m-1}\frac{[D^{\bar m-q'}]_m\,(2a)^{q'}I_{q'}}{(\bar m-q')!\,(2q')!}\prod_{i=1}^{q'}(2J+2i-1)=0\qquad(J\ge0).
+\]
+The products are polynomials in $J$ of the distinct degrees $q'$, and they are linearly independent. So all coefficients vanish. By \eqref{Iq} this means, with $l=\bar m-q'$,
+\begin{equation}\label{LB}
+[D^l]_m=0\qquad\text{if $m\ge4$ is even, }1\le l\le\bar m=\tfrac m2-1\text{ and }c\ne-(\bar m-l).
+\end{equation}
+For $l=1$ we obtain $[D]_m=0$ for all even $m\ge4$ with $c\ne-(\frac m2-2)$. If $c$ is not one of the numbers $0,-1,-2,\dots$, these are all even $m\ge4$. If $c=-p$ with an integer $p\ge0$, only $m_*=2p+4$ is left out. We apply \eqref{LB} with $m=2m_*$ and $l=2$. Here $\bar m-l=m_*-3=2p+1\ne p$, and so $[D^2]_{2m_*}=0$. Since $D$ has no frequencies above $m_*$, $[D^2]_{2m_*}=[D]_{m_*}^2$, and $[D]_{m_*}=0$.
+
+\emph{Step 4: conclusion.} In both cases $[D]_h=0$ for even $h\ge4$, for odd $h$ because $D$ is even, and for negative $h$ with $|h|>2$ because $D$ is real. Since $D$ is continuous, $D(v)=d_0+d_1\cos2\phi+d_2\sin2\phi$ on the unit circle. By homogeneity $D$ is a quadratic form. Then $q$ is a positive definite quadratic form on $\R^3$, and $\Om=\{q+L<1\}$ is an ellipsoid.
+\end{proof}
+
+\section{A class of quartic surfaces}\label{sec:quartic}
+
+Let $T$ be as in Section~\ref{sec:prelim}. The main step is the following lemma. Every homogeneous polynomial $f$ of degree $n$ has a unique decomposition
+\begin{equation}\label{harm}
+f=H_n+|x|^2H_{n-2}+|x|^4H_{n-4}+\cdots
+\end{equation}
+with harmonic homogeneous polynomials $H_k$ of degree $k$.
+
+\begin{lemma}\label{dens}
+Let $a$ be nonnegative, and positive almost everywhere. Let $n\ge1$ and let $f$ be a real homogeneous polynomial of degree $n$ such that
+\[
+\int_{\Sp}(P(\pd)K)(u)f(u)\dd u=0
+\]
+for all homogeneous polynomials $P$ of degree $n$. Then $H_n=0$ in \eqref{harm}.
+\end{lemma}
+\begin{proof}
+Let $\Phi(x)=\int_{\Sp}K(x-u)f(u)\dd u$ for $|x|<1$. Since $(P(\pd)K)(-u)=(-1)^n(P(\pd)K)(u)$, all derivatives of $\Phi$ of order $n$ vanish at $0$. We claim that for $|x|<\frac12$
+\begin{equation}\label{shell}
+\Phi(x)=\int_{\Sp}g(\omega)\,M_\omega(\omega\cdot x)\dd\omega,\qquad M_\omega(s)=\int_0^{2\pi}f\bigl(s\omega+\sqrt{1-s^2}\,v_\psi\bigr)\dd\psi ,
+\end{equation}
+where $v_\psi$, $0\le\psi<2\pi$, runs through the unit circle in $\omega^\perp$. To see this, let $f_\delta(x)=\delta^{-1}f(x/|x|)$ for $1<|x|<1+\delta$ and $f_\delta=0$ otherwise. On the sphere of radius $r$ the surface measure is $r\dd s\dd\psi$ in the coordinates $s=\omega\cdot x$ and $\psi$, so the plane integrals of $f_\delta$ are $\delta^{-1}\int_1^{1+\delta}rM_\omega(s/r)\dd r$ for $|s|<1$. For $\delta\to0$ they converge to $M_\omega(s)$ uniformly for $|s|\le\frac12$ and $\omega\in\Sp$, since $(\omega,s)\mapsto M_\omega(s)$ is uniformly continuous on this set and in a neighbourhood of it. Also $Tf_\delta\to\Phi$ uniformly for $|x|\le\frac12$, since $K(x-y)$ is uniformly continuous for $|x|\le\frac12$ and $1\le|y|\le2$. Now \eqref{rho} for $f_\delta$ gives \eqref{shell}.
+
+On $\Sp$ we have $f=H_n+H_{n-2}+\cdots$. For a harmonic homogeneous polynomial $H_k$ the mean over the rotations about $\omega$ is a multiple of $P_k(\omega\cdot u)$ on $\Sp$, and the value at $u=\omega$ gives
+\[
+\int_0^{2\pi}H_k\bigl(s\omega+\sqrt{1-s^2}\,v_\psi\bigr)\dd\psi=2\pi P_k(s)H_k(\omega).
+\]
+So $\Phi(x)=2\pi\sum_{k}\int g(\omega)P_k(\omega\cdot x)H_k(\omega)\dd\omega$ for $|x|<\frac12$, with $k=n,n-2,\dots$. The homogeneous part of degree $n$ of this polynomial is $2\pi\pi_n\int g(\omega)H_n(\omega)(\omega\cdot x)^n\dd\omega$, where $\pi_n>0$ is the leading coefficient of $P_n$. It vanishes, since all derivatives of $\Phi$ of order $n$ vanish at $0$. We apply the operator $H_n(\pd)$ and use $H_n(\pd)(\omega\cdot x)^n=n!\,H_n(\omega)$. This gives $\int gH_n^2\dd\omega=0$. Since $g>0$ almost everywhere, $H_n=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{quartic}]
+For $c\le0$ the function $a=-c+(e\cdot\omega)^2$ is nonnegative and positive almost everywhere. By a linear change of variables we may assume that $Q_2=|x|^2$; then $K$ is replaced by another kernel of the class of Section~\ref{sec:prelim}, with $a\ge0$ and $a>0$ almost everywhere.
+
+Let $u\in\Sp$ and $r>0$. Then $ru\in\Om$ if and only if $r^2Q_4(u)+rQ_3(u)<1$. Since $Q_4(u)>0$, this means $r\varpi(u)<1$, where $\varpi(u)$ is the positive root of
+\[
+s^2-Q_3(u)s-Q_4(u)=0 .
+\]
+So Lemma~\ref{rays} applies with $R=1/\varpi$. The second root is $-\varpi(-u)$, because $Q_3$ is odd and $Q_4$ is even. Hence
+\begin{equation}\label{roots}
+\varpi(u)-\varpi(-u)=Q_3(u),\qquad\varpi(u)^2+\varpi(-u)^2=Q_3(u)^2+2Q_4(u).
+\end{equation}
+Let $P$ be homogeneous of degree $3$. Then $P(\pd)K$ is odd, and \eqref{ray} with $n=3$ and \eqref{roots} give $\int_{\Sp}(P(\pd)K)\,Q_3\dd u=0$. By Lemma~\ref{dens} the harmonic part of degree $3$ of $Q_3$ vanishes, that is, $Q_3=|x|^2\ell$ with a linear form $\ell$.
+
+Let $P$ be homogeneous of degree $4$. Then $P(\pd)K$ is even, and \eqref{ray} with $n=4$ and \eqref{roots} give $\int_{\Sp}(P(\pd)K)(Q_3^2+2Q_4)\dd u=0$. On $\Sp$ the function $Q_3^2+2Q_4$ is equal to the homogeneous polynomial $|x|^2\ell^2+2Q_4$ of degree $4$. The harmonic part of degree $4$ of $|x|^2\ell^2$ is zero. By Lemma~\ref{dens} the harmonic part of degree $4$ of $Q_4$ vanishes, that is, $Q_4=|x|^2q$ with a quadratic form $q$, and $q>0$ on $\R^3\setminus\{0\}$.
+
+Division of the inequality in \eqref{classB} by $|x|^2$ gives $\Om=\{q+\ell<1\}$, which is an ellipsoid.
+\end{proof}
+
+\begin{remark}
+Only the derivatives of $T\chi_\Om$ of orders three and four at the origin were used. They do not determine ellipsoids among all shapes. For $R^{-2}=1+\eps H$ with a nonzero real spherical harmonic $H$ of degree $8$ and small $\eps\ne0$, all derivatives of $T\chi_\Om$ of these two orders vanish at $0$. By the proof of Lemma~\ref{rays} this means that the integrals in \eqref{ray} vanish. For $n=3$ they vanish by symmetry. For $n=4$ the constant $1$ gives zero, because $\int_{\Sp}P(\pd)K\dd u=0$ by the same proof, and $H$ gives zero, because the derivatives of order $4$ of the kernel \eqref{K} are on $\Sp$ polynomials of degree at most $6$. This set is not an ellipsoid: it is symmetric about $0$, so an ellipsoid would have its centre at $0$, and $R^{-2}$ would be a quadratic form on $\Sp$.
+\end{remark}
+
+\section{Conditions on spherical harmonics}\label{sec:moments}
+
+In this and the next section $\Om$ is star-shaped with respect to $0$ with the continuous radial function $R$, and $c\in\R$ is arbitrary. We write $x=(y,z)$ as before. In these two sections $t,w,\tau$ have the following meaning on $\Sp$:
+\[
+t=z,\qquad w=y_1+iy_2,\qquad \tau=t^2,\qquad |w|^2=1-\tau .
+\]
+For $0\le m\le l$ let $Y_{l,m}=w^mP_l^{(m)}(t)$, where $P_l^{(m)}$ is the $m$th derivative of the Legendre polynomial, and $Y_{l,-m}=\overline{Y_{l,m}}$. These functions are an orthogonal basis of $L^2(\Sp)$, and $Y_{l,\pm m}$ spans the spherical harmonics of degree $l$ and order $\pm m$. We say that the component $(l,m)$ of a function $f$ on $\Sp$ vanishes if $\int_{\Sp}f\,\overline{Y_{l,m}}\dd u=0$.
+
+\begin{lemma}\label{moments}
+Let $\Om$ satisfy (F) and (K). Then
+\begin{itemize}
+\item[(a)] the components $(l,m)$ of $R^{2-l}$ vanish for $l\ge3$ and $|m|\le l-1$;
+\item[(b)] the components $(l,m)$ of $R^{4-l}$ vanish for $l\ge5$ and $|m|\le l-3$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Since $R$ is real, it suffices to take $m\ge0$. Let $l\ge1$, $0\le m\le l$ and $D_{l,m}=(\pd_1+i\pd_2)^m\pd_z^{l-m}$. The function $h=D_{l,m}|x|^{-1}$ is harmonic in $\R^3\setminus\{0\}$ and homogeneous of degree $-l-1$. By the Kelvin transform, $h=|x|^{-2l-1}S_l$ with a harmonic homogeneous polynomial $S_l$ of degree $l$, which has order $m$. (The Kelvin transform of $h$ is harmonic in $\R^3\setminus\{0\}$ and homogeneous of degree $l\ge0$. So it is bounded near $0$, the singularity is removable, and it is a polynomial.) It is not zero: $(\pd_1+i\pd_2)^m|x|^{-1}$ is a nonzero multiple of $(y_1+iy_2)^m|x|^{-2m-1}$, which for fixed $y\ne0$ is not a polynomial in $z$. So $S_l$ is a nonzero multiple of $Y_{l,m}$ on $\Sp$.
+
+(a) Let $l\ge3$ and $m\le l-1$. By (F), $\pd_zU$ is affine in $\Om$, so $D_{l,m}U=0$ near $0$. The kernel of $U$ is a multiple of $|x|^{-1}$, and the potential $U$ of a ball is a quadratic polynomial in the ball. The argument in the proof of Lemma~\ref{rays} gives $\int_{\Sp}S_lR^{2-l}\dd u=0$. This part uses only (F).
+
+(b) Let $l\ge5$ and $m\le l-3$. By (K) and (F), $\pd_z^3H=\pd_z(\pd_{ee}H-cU)+c\,\pd_zU$ is affine in $\Om$. So $D_{l,m}H=0$ near $0$, because $D_{l,m}$ contains $\pd_z^3$ and $l-3\ge2$. Let $\Gamma=D_{l,m}|x|$, which is homogeneous of degree $1-l$. The potential $H$ of a ball with centre $0$ is a polynomial of degree $4$ in the ball, and $D_{l,m}$ annihilates it. As in Lemma~\ref{rays}, for small $\eps>0$
+\[
+0=\int_{\Om\setminus B_\eps}\Gamma(-x)\dd x=\frac1{l-4}\int_{\Sp}\Gamma(-u)\bigl(\eps^{4-l}-R(u)^{4-l}\bigr)\dd u .
+\]
+The same equation for a ball gives $\int_{\Sp}\Gamma(-u)\dd u=0$. Since $\Gamma(-u)=(-1)^l\Gamma(u)$, we obtain $\int_{\Sp}\Gamma R^{4-l}\dd u=0$. We claim that on $\Sp$
+\begin{equation}\label{split}
+\Gamma=-\frac1{2l-1}S_l+S'_{l-2}
+\end{equation}
+with a spherical harmonic $S'_{l-2}$ of degree $l-2$ and order $m$. Indeed $\Delta|x|=2|x|^{-1}$ gives $\Delta\Gamma=2h$, and since $h$ is harmonic and homogeneous of degree $-l-1$,
+\[
+\Delta(|x|^2h)=6h+4x\cdot\nabla h=-(4l-2)h .
+\]
+So $\Gamma+\frac1{2l-1}|x|^2h$ is harmonic in $\R^3\setminus\{0\}$. It is homogeneous of degree $1-l=-(l-2)-1$, and by the Kelvin transform it is equal to $|x|^{-2(l-2)-1}$ times a harmonic homogeneous polynomial of degree $l-2$, which has order $m$. On $\Sp$ this is \eqref{split}. By (a) with $l-2\ge3$ in place of $l$ and $m\le(l-2)-1$ we have $\int_{\Sp}S'_{l-2}R^{4-l}\dd u=0$. So $\int_{\Sp}S_lR^{4-l}\dd u=0$.
+\end{proof}
+
+Put $q=R^{-2}$. In the next section we use the lemma for even $l$, when $R^{2-l}=q^{l/2-1}$ and $R^{4-l}=q^{l/2-2}$. In particular, for even $n\ge4$,
+\begin{equation}\label{two}
+\text{the components }(n,m)\text{ and }(n+2,m)\text{ of }q^{n/2-1}\text{ vanish for }|m|\le n-1 .
+\end{equation}
+This is (a) with $l=n$ and (b) with $l=n+2$.
+
+\section{Classes given by \texorpdfstring{$R^{-2}$}{R\textasciicircum(-2)}}\label{sec:classes}
+
+\begin{proof}[Proof of Theorem~\ref{band}]
+Let $q=R^{-2}=Q+h$ and $k=\frac n2-1\ge1$. By \eqref{two} and the assumption on $h$ we have $\int_{\Sp}h\,q^k\dd u=0$. On $\Sp$ the function $Q^k$ is a polynomial of degree at most $2k=n-2$, so it is orthogonal to all spherical harmonics of degrees $n$ and $n+2$, and $\int_{\Sp}h\,Q^k\dd u=0$. Hence
+\[
+0=\int_{\Sp}h\,(q^k-Q^k)\dd u=\int_{\Sp}h^2\sum_{i=0}^{k-1}q^{k-1-i}Q^i\dd u .
+\]
+Since $q>0$ and $Q>0$ on $\Sp$, the sum is positive, and $h=0$.
+\end{proof}
+
+\begin{remark}
+If $k$ is odd, then $s\mapsto s^k$ is strictly increasing on $\R$, and the proof does not need that $Q$ is positive. If $h$ has only the degree $n$, then (F) alone is sufficient, because only part (a) of Lemma~\ref{moments} is used.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{sextic}]
+In this proof $A,B,C,E,F,G$ denote complex coefficients. An even polynomial of degree at most $6$ and a homogeneous polynomial of degree $6$ have the same restrictions to $\Sp$, since we may multiply by powers of $|x|^2$; this gives the equivalence of the two descriptions, with $P_6=q$ on $\Sp$.
+
+\emph{Step 1: the components of degrees $4$ and $6$ of $q$.} Lemma~\ref{moments} gives that the following components vanish:
+\begin{equation}\label{rows}
+\begin{array}{ll}
+(4,m)\text{ and }(6,m)\text{ of }q, & |m|\le3,\\
+(6,m)\text{ and }(8,m)\text{ of }q^2, & |m|\le5 .
+\end{array}
+\end{equation}
+This is \eqref{two} with $n=4$ and $n=6$. The function $q$ is a real combination of spherical harmonics of degrees $0,2,4,6$. By the first line of \eqref{rows}, those of degrees $4$ and $6$ have orders $\pm4,\pm5,\pm6$. Hence there are $d_0,d_1\in\R$ and $E,F,A,B,C,G\in\mathbb C$ with
+\begin{equation}\label{qform}
+q=d_0+d_1\tau+2\operatorname{Re}\bigl[E\,tw+F\,w^2+(A+B\tau )w^4+C\,tw^5+G\,w^6\bigr].
+\end{equation}
+We show that $A=B=C=G=0$.
+
+We use the following fact. Let $f=w^mt^\epsilon p(\tau)$ with $\epsilon\in\{0,1\}$ and a polynomial $p$ of degree at most $r$, and put $l=m+\epsilon+2r$. Then $f$ is a combination of $Y_{l,m},Y_{l-2,m},\dots,Y_{m+\epsilon,m}$. If $r\ge2$ and the components $(l,m)$ and $(l-2,m)$ vanish, then $p$ has degree at most $r-2$. Moreover, if $m+\epsilon+2r<6$, then $f$ has no components of degrees $6$ and $8$, and such terms can be omitted below.
+
+\emph{Step 2: order zero.} The part of order $0$ of $q^2$ is, up to polynomials in $\tau$ of degree at most $2$, equal to
+\[
+2\bigl[(1-\tau)^4|A+B\tau |^2+\tau(1-\tau)^5|C|^2+(1-\tau)^6|G|^2\bigr].
+\]
+The omitted terms have no components of degrees $6$ and $8$. For $l=6,8$ we multiply by $\frac14P_l(t)$ and integrate over $-1<t<1$. The coefficients are given in Table~\ref{tab1}, and by \eqref{rows} both rows, multiplied by the vector of the quantities in the first line, give zero.
+\begin{table}[ht]\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|ccccc}
+$l$ & $|A|^2$ & $2\operatorname{Re}(\bar AB)$ & $|B|^2$ & $|C|^2$ & $|G|^2$\\\hline
+$6$ & $-\frac{512}{45045}$ & $\frac{4096}{765765}$ & $\frac{1536}{1616615}$ & $\frac{12800}{2909907}$ & $-\frac{20480}{969969}$\\
+$8$ & $\frac{128}{109395}$ & $-\frac{3968}{2078505}$ & $\frac{128}{440895}$ & $-\frac{6400}{2909907}$ & $\frac{5120}{969969}$
+\end{tabular}
+\caption{The integrals $\frac12\int_{-1}^1P_l(t)(1-t^2)^pt^{2j}\dd t$ for $(p,j)=(4,0),(4,1),(4,2),(5,1),(6,0)$.}\label{tab1}
+\end{table}
+
+Let first $B=0$. The sum of the first row and twice the second row is
+\[
+-\tfrac{768}{85085}|A|^2-\tfrac{10240}{969969}|G|^2=0 ,
+\]
+so $A=G=0$, and then the first row gives $C=0$.
+
+\emph{Step 3: the case $B\ne0$.} We show that this case is impossible. Consider the part of order $3$ of $q^2$. The products of orders $4$ and $-1$, $5$ and $-2$, and $1$ and $2$ contribute, and it is
+\[
+2w^3t\bigl[\bar E(1-\tau)(A+B\tau )+\bar FC(1-\tau)^2+EF\bigr].
+\]
+Its components of degrees $8$ and $6$ vanish by \eqref{rows}. By the fact above with $\epsilon=1$, $r=2$, the polynomial in the bracket is constant. The sum of the first two terms is then also constant, and it vanishes at $\tau=1$. So $\bar E(A+B\tau )+\bar FC(1-\tau)=0$ for all $\tau$, and the coefficient of $\tau$ gives
+\begin{equation}\label{o3}
+\bar EB=\bar FC .
+\end{equation}
+
+Now consider the part of order $2$ of $q^2$. Up to terms $w^2p(\tau)$ with $p$ of degree at most $1$, which have no components of degrees $6$ and $8$, it is
+\[
+2w^2\bigl[\bar F(1-\tau)^2(A+B\tau )+G(1-\tau)^4(\bar A+\bar B\tau )\bigr].
+\]
+Here the products of orders $4$ and $-2$, and $6$ and $-4$, were used; those of orders $2$ and $0$ and of orders $1$ and $1$ are among the omitted terms. We test with $Y_{l,2}$, $l=6,8$, where one factor $(1-\tau)^2$ comes from $w^2\bar w^2$. The coefficients are in Table~\ref{tab2}.
+\begin{table}[ht]\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|cccc}
+$l$ & $\bar FA$ & $\bar FB$ & $G\bar A$ & $G\bar B$\\\hline
+$6$ & $\frac{128}{429}$ & $-\frac{128}{429}$ & $\frac{2048}{2431}$ & $-\frac{2048}{10659}$\\
+$8$ & $0$ & $\frac{256}{2431}$ & $-\frac{12288}{46189}$ & $\frac{8192}{46189}$
+\end{tabular}
+\caption{The integrals $\frac12\int_{-1}^1P_l''(t)(1-t^2)^pt^{2j}\dd t$ for $(p,j)=(4,0),(4,1),(6,0),(6,1)$.}\label{tab2}
+\end{table}
+
+Put $\rho=A/B$. The two rows are linear equations for the two numbers $\bar FB$ and $G\bar B$, with coefficients that depend on $\rho$. Their determinant is $\frac{128}{429}\cdot\bigl(-\frac{12288}{46189}\bigr)$ times
+\begin{equation}\label{det}
+|\rho|^2-\tfrac23\rho+\tfrac2{17}\bar\rho+\tfrac7{17} .
+\end{equation}
+The imaginary part of \eqref{det} is $-\bigl(\frac23+\frac2{17}\bigr)\operatorname{Im}\rho$. If $\rho$ is real, then \eqref{det} is $\bigl(\rho-\frac{14}{51}\bigr)^2+\frac7{17}-\frac{196}{2601}>0$. So the determinant is not zero, and $\bar FB=G\bar B=0$, that is, $F=G=0$. By \eqref{o3}, $E=0$.
+
+Finally consider the part of order $4$ of $q^2$. The products of orders $5$ and $-1$, $6$ and $-2$, and $2$ and $2$ vanish, since $E=F=0$. There remains $2w^4(d_0+d_1\tau)(A+B\tau )$. Its components of degrees $8$ and $6$ vanish, and by the fact above with $\epsilon=0$, $r=2$ the polynomial $(d_0+d_1\tau)(A+B\tau )$ is constant. Since $B\ne0$, this gives $d_1=0$ and then $d_0=0$. But the mean of $q$ over rotations about $e$ is $d_0+d_1\tau$, and it is positive, a contradiction.
+
+\emph{Step 4: conclusion.} We have $B=0$, and hence $A=C=G=0$. By \eqref{qform}, $q$ is on $\Sp$ the restriction of the real quadratic form $d_0|x|^2+d_1z^2+2\operatorname{Re}[Ez(y_1+iy_2)+F(y_1+iy_2)^2]$. It is positive definite because $q>0$. So $\Om$ is an ellipsoid.
+\end{proof}
+
+\section{Verification}\label{sec:ver}
+The proofs have not been formalised in a proof assistant. The following computer checks (1)--(6) are not part of the proofs. All are in floating-point arithmetic except (5). The programs are \texttt{check\_identities.py} and \texttt{check\_sextic.py}, which also contain all parameter values. Checks (1)--(4) were done for $c=-0.37$, and (3) also for $c=0$ and $c=-1$, with one choice of the other parameters. (1) The two sides of \eqref{ball} at one point, with $T\chi_B$ computed directly from \eqref{K}. (2) The identity \eqref{ray} for $n=3,\dots,6$, for four monomials $P$ of each degree, for a tilted ellipsoid and a point away from its centre; the absolute value of each integral is less than $10^{-13}$ times the integral of the absolute value of the integrand. (3) In Section~\ref{sec:fibre}, for functions $D$ that are not quadratic, the left side of \eqref{main8} was computed by quadrature and compared with the closed form of Step 2, for $m=4$ with a term $\cos4\phi$ in $D$ and for $m=6$ with a term $\cos8\phi$, in both cases for $j=0,1,2,3$. The same comparison was made for $c=0$, for $m=7$ with a term $\cos8\phi$ and for $m=8$ with a term $\cos4\phi$. In these examples the lower components that vanish by the induction hypothesis are zero. The formula of Step 3 was compared in the same way for $L=B=0$, $c=-1$, $m=6$ and $m=12$, and $J=0,1$, with a term $\cos6\phi$. For $m=4$ and for $m=8$ and odd $j$ both sides are zero, and the quadrature gives less than $10^{-12}$ times the integral of the absolute value of the integrand. In the other cases of (3) and in (1) the two sides agree to at least ten digits. (4) The identity $\int_{\Sp}(H(\pd)K)H=2\pi\cdot\frac{35}8\cdot4!\int gH^2$ behind Lemma~\ref{dens}, for one harmonic polynomial of degree $4$, with the same accuracy. (5) The formula for $L$ on plane waves, symbolically for one cubic function. (6) Identity \eqref{split}, for four pairs $(l,m)$ at forty points of one meridian of $\Sp$, up to a relative error of $10^{-13}$.
+
+The entries of Tables~\ref{tab1} and \ref{tab2} and the determinant \eqref{det} are part of the proof of Theorem~\ref{sextic}. They were computed in exact rational arithmetic with a computer algebra program.
+
+\section*{Human and AI contributions}
+The author chose the problem and the direction of the work. The mathematics was found by AI systems. The matched ellipsoid is from the earlier paper \cite{SongOR}, which was also written with AI systems. Theorem~\ref{main} and its proof were found by Claude Opus 5.6 (Anthropic, used through Claude Code). Theorems~\ref{fibre}--\ref{band} and their proofs were found by GPT-6.3 Astra Medium (OpenAI), used through its chat interface. It worked on tasks written by Claude Opus 5.6, which contained the problem, known results, the proof of Theorem~\ref{main} and, for Theorems~\ref{sextic} and \ref{band}, the conditions of Lemma~\ref{moments}. GPT stated Theorem~\ref{fibre} for $c<0$. Claude Opus 5.6 noticed that its proof also covers the other values of $c$ except $0,-1,-2,\dots$; the proof for these values was found by GPT-6.3 Astra Light when it tested the manuscript, as described below. Claude Opus 5.6 also noticed that Theorems~\ref{main} and \ref{quartic} extend to $c=0$ as stated here. Claude also wrote the present proof of Lemma~\ref{moments}.
+
+Gemini Neon (Google) reviewed the proofs of Theorems~\ref{main}--\ref{band} in an earlier form and searched the literature. It found no error in the proofs. It pointed out three steps in the proof of Theorem~\ref{main} that needed a justification, which was added, and that the proof of Theorem~\ref{fibre} in that form did not cover certain values of $c$. Later Gemini Neon tested the complete manuscript and both programs of Section~\ref{sec:ver} as a referee, without access to the references. It reported no error and suggested small clarifications, which were made. GPT-6.3 Astra Light (OpenAI), used through its chat interface, tested the same manuscript in a new session. It found no error in the theorems and proofs. It found several imprecise sentences outside the proofs, which were corrected, and it proved Theorem~\ref{fibre} for the values of $c$ that had been excluded. Claude Opus 5.6 checked this addition by derivation and numerically, and a separate session of Claude Opus 5.6, without knowledge of the authors, reviewed the changed proof and found no error. Claude Opus 5.6 derived all proofs again, wrote the programs of Section~\ref{sec:ver}, searched the literature and drafted the manuscript. Separate sessions of Claude Opus 5.6, which were not told who had written the manuscript, reviewed it. They found no error in the theorems and several incorrect or incomplete sentences, which were corrected. Reviews by the same model may share its blind spots.
+
+The author has not checked the proofs or the text. The paper has not been peer reviewed. The author takes responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{ACKLM} H.~Ammari, Y.~Capdeboscq, H.~Kang, H.~Lee, G.~W.~Milton, H.~Zribi, Progress on the strong Eshelby's conjecture and extremal structures for the elastic moment tensor, \emph{J. Math. Pures Appl.} 94 (2010) 93--106. \href{https://doi.org/10.1016/j.matpur.2010.01.003}{doi:10.1016/j.matpur.2010.01.003}.
+\bibitem{Eshelby} J.~D.~Eshelby, The determination of the elastic field of an ellipsoidal inclusion, and related problems, \emph{Proc. R. Soc. A} 241 (1957) 376--396. \href{https://doi.org/10.1098/rspa.1957.0133}{doi:10.1098/rspa.1957.0133}.
+\bibitem{Riesz} R.~L.~Frank, J.~Mateu, M.~G.~Mora, L.~Rondi, L.~Scardia, J.~Verdera, Explicit minimisers for anisotropic Riesz energies, \emph{Calc. Var. Partial Differential Equations} (2025). \href{https://doi.org/10.1007/s00526-025-03185-1}{doi:10.1007/s00526-025-03185-1}, \href{https://arxiv.org/abs/2504.11644}{arXiv:2504.11644}.
+\bibitem{KM} H.~Kang, G.~W.~Milton, Solutions to the P\'olya--Szeg\H{o} conjecture and the weak Eshelby conjecture, \emph{Arch. Rational Mech. Anal.} 188 (2008) 93--116. \href{https://doi.org/10.1007/s00205-007-0087-z}{doi:10.1007/s00205-007-0087-z}.
+\bibitem{Liu} L.~P.~Liu, Solutions to the Eshelby conjectures, \emph{Proc. R. Soc. A} 464 (2008) 573--594. \href{https://doi.org/10.1098/rspa.2007.0219}{doi:10.1098/rspa.2007.0219}.
+\bibitem{LM} V.~A.~Lubarda, X.~Markenscoff, On the absence of Eshelby property for non-ellipsoidal inclusions, \emph{Int. J. Solids Struct.} 35 (1998) 3405--3411. \href{https://doi.org/10.1016/S0020-7683(98)00025-0}{doi:10.1016/S0020-7683(98)00025-0}.
+\bibitem{Mort} H.~Mortazavi, An inequality for equilibrium measures and the strong Eshelby conjecture for inclusions that do not rotate, preprint, \href{https://arxiv.org/abs/2612.48237}{arXiv:2612.48237} (2026).
+\bibitem{PC2429} Q.~Qian, Conditional ellipsoid-matched rigidity (partial solution to PC-90197), Physics Commons, 17 December 2026. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/2429}. Theorem numbers refer to the file \texttt{proof.md}, commit \texttt{d8bca21}, in \url{https://github.com/QingyunQian/OpenProblemHunter}.
+\bibitem{Song} S.~Song, A partial result on the strong Eshelby conjecture for eigenstresses with two equal principal values, preprint, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.25554554}{doi:10.5281/zenodo.25554554}.
+\bibitem{SongF} S.~Song, The strong Eshelby conjecture for eigenstresses with two equal principal values: flat and long flat inclusions, version 1.0.0 (2026). \url{https://github.com/ssong26/Flat_Eshelby_Inclusions}.
+\bibitem{SongL} S.~Song, The strong Eshelby conjecture for eigenstresses with two equal principal values: long inclusions, version 1.0.0 (2026). \url{https://github.com/ssong26/Long_Eshelby_Inclusions}.
+\bibitem{SongOR} S.~Song, The strong Eshelby conjecture for eigenstresses with two equal principal values: estimates in the open range, version 1.0.0 (2026). \url{https://github.com/ssong26/Eshelby_Open_Range}.
+\bibitem{YHW} T.~Yuan, K.~Huang, J.~Wang, A constrained proof of the strong version of the Eshelby conjecture for three-dimensional isotropic media, \emph{Acta Mech. Sin.} 39 (2023) 422064. \href{https://doi.org/10.1007/s10409-023-22064-x}{doi:10.1007/s10409-023-22064-x}, \href{https://arxiv.org/abs/2203.00365}{arXiv:2203.00365}.
+\bibitem{PC15399} D.~Zhang, Partial result on polynomial squared heights of arbitrary degree (partial solution to PC-90197), Physics Commons, 30 December 2026. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/15399}.
+\bibitem{PC15922} D.~Zhang, Existence and uniqueness of the matched ellipsoid at zero loading parameter (partial solution to PC-90197), Physics Commons, 31 December 2026. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/15922}.
+\bibitem{DY} D.~Zhang (dawn-yearn), \emph{strong-eshelby-conjecture}, public research notes, release v0.3.0, commit \texttt{a0a069f} of 31 December 2026. \url{https://github.com/dawn-yearn/strong-eshelby-conjecture}.
+\bibitem{PC2398} X.~Zhang, Z.~Cui, Sharp single-loading stability near all aligned spheroids and generic ellipsoids (partial solution to PC-90197), Physics Commons, 17 December 2026. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/2398}.
+\bibitem{PC2021} X.~Zhang, Z.~Cui, Problem PC-90197, Physics Commons, 17 December 2026. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/2021}.
+\end{thebibliography}
+\end{document}
